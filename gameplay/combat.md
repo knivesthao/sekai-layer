@@ -21,6 +21,8 @@ Characters move around during battle, but **only for show**. Players can't repos
 | Player hits the monster from behind | full | empty |
 | Monster ambushes the player | empty | 50% |
 
+Hitting from behind also gives the player's team **Empower** and the monsters **Vulnerable** for the first 10 seconds. Together that's about 56% more damage. An ambush doesn't give monsters the same bonus.
+
 ## Turn Model
 
 **Active Time Battle.** Each character's gauge fills at a rate set by speed. When it's full, they can act.
@@ -75,7 +77,7 @@ Max level is **100**. Each stat runs from **10 to 99**.
 | Luck | critical hits, steal rate and drop rate |
 
 - **Drops** use the highest luck in the player's own team of 3.
-- **Limiter:** consuming an A-class item removes it. After that, class and gear bonuses can push stats above 99.
+- **Limiter:** consuming an A-class item removes it. After that, only class and gear bonuses can push stats above 99.
 - Classes boost different stats.
 
 ## HP, MP and Damage (proposed)
@@ -112,12 +114,28 @@ Ice counts as water. "Earth" replaces "rock" or "matter" because it covers stone
 
 ## Status Effects (proposed)
 
-| Bad | Good |
+**Beneficial**
+
+| Effect | What it does |
 |---|---|
-| **Poison:** lose HP over time | **Regen:** gain HP over time |
-| **Stun:** gauge stops, wind-up canceled | **Haste:** gauge fills faster |
-| **Slow:** gauge fills slower | **Shield:** absorbs damage |
-| **Silence:** no skills | **Focus:** next hit is critical |
+| Regen | gain HP over time |
+| Haste | gauge fills faster |
+| Shield | absorbs damage |
+| Focus | next hit is critical |
+| Empower | deals 25% more damage |
+
+**Detrimental**
+
+| Effect | What it does |
+|---|---|
+| Poison | lose HP over time |
+| Stun | gauge stops, wind-up canceled |
+| Slow | gauge fills slower |
+| Silence | no skills |
+| Weaken | deals 25% less damage |
+| Vulnerable | takes 25% more damage |
+
+The same effect doesn't stack with itself. Using it again restarts its timer.
 
 Stun and Slow get weaker each time they're used on the same boss.
 

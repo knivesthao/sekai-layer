@@ -10,110 +10,61 @@ IDs are permanent. Don't renumber or reuse them.
 
 ## Needs Your Decision
 
-**M4. How do free players play?**
-You said buying the game lets people download it and host their own world. So how does a free player get in, and who runs their world? If we do, free players cost us money.
-Suggestion: everyone downloads the same app for free, and free worlds also run on the player's device. Paying unlocks features instead of the download.
-Affects: [paid features](gameplay/paid-features.md#ways-to-pay)
+**M5. Should players be able to turn paid currency into real money?**
+You said yes, minus our 10%. There are four problems:
+- **We could lose money.** App stores take up to 30%. On a $10 purchase we'd receive $7, then pay out $9.
+- **Gold could leak into money.** A free player could sell farmed items for paid currency, then cash out. You said in-game gold must never become money.
+- **Fraud.** Someone buys with a stolen card, cashes out, and we owe the refund.
+- **Licenses.** In the US it can make us a "money transmitter", which needs registration and state licenses.
+
+Suggestion: no cash-out at launch. Take the 10% as a fee on shop sales between players instead.
+Affects: [economy](gameplay/economy.md#cashing-out-not-settled)
 Answer:
 
-**W6. Which visual style?**
-
-| Style | Examples | Cost to make |
-|---|---|---|
-| Pixel art, seen from above | *Chrono Trigger*, *FF6 Pixel Remaster*, *Sea of Stars* | low |
-| Pixel characters in a 3D world ("HD-2D") | *Octopath Traveler*, *Triangle Strategy* | medium |
-| Hand-drawn 2D | *Child of Light* | medium to high, since every frame is drawn |
-| Angled view (isometric) | *Final Fantasy Tactics*, *Hades* | medium |
-| Cartoon-shaded 3D ("cel-shaded") | *Zelda: Wind Waker*, *Genshin Impact* | high |
-
-You mentioned both cel shading and FF6. Those are different: cel shading is a 3D technique, while the FF6 remaster is pixel art.
-Suggestion: pixel art from above, with modern lighting. It's light, suits phones, and makes combo animations cheaper. "Better graphics" for paid players could be extra lighting and effects.
-Affects: [genre](gameplay/genre.md#look)
+**W5. Godot or Unity?**
+You said to balance between them. We have to pick one, or we'd build the app twice.
+Suggestion: build the battle prototype in Godot, and move to Unity only if it falls short on phones, performance or tools.
+Affects: [architecture](architecture.md#client-engine)
 Answer:
 
-**W5. Which game engine?**
-
-| Engine | Good for | Downside |
-|---|---|---|
-| Godot | light 2D games, free with no license fees | fewer ready-made assets and services |
-| Unity | 2D and 3D, phones, a huge asset store | heavier, with license fees once you earn enough |
-| GameMaker | simple 2D | weaker for a large multiplayer game |
-| Unreal | high-end 3D | far too heavy for this |
-
-Suggestion: Godot if you choose pixel art, Unity if you choose any 3D style. This is from general knowledge, so we should build a small test before committing.
-Affects: [genre](gameplay/genre.md#look)
-Answer:
-
-**W3. Which server technology?**
-The same world program has to run on a player's PC, on a phone and on our servers.
-- **Go:** fast enough for this kind of game, simple to write, and easy to run anywhere.
-- **Rust:** the fastest, but slower to develop.
-- **Elixir:** excellent for chat and many connections, but hard to run on a player's phone.
-
-Suggestion: Go for everything, with a PostgreSQL database for accounts, characters and trading. One limit to know about: phones pause apps in the background, so a world hosted on a phone stops when the player switches apps.
+**W2. Is 5 players the right limit for paid worlds?**
+You asked what I think. I like 5, counting the owner. It's 15 characters in a boss battle, which is about as much as a phone can show clearly, and it keeps hosting affordable. It also matches the elite limit. The downside is that "unlimited" was a selling point, and big boss rushes would be capped at 5 teams.
+Suggestion: 5 for worlds, with larger battles saved for lounge events.
 Affects: [multiplayer](gameplay/multiplayer.md#world-model)
 Answer:
 
-**K9. When two skills could make both an element combo and a weapon combo, which one happens?**
-For example, a fire sword skill plus a water bow skill could be fire + water or blade + bow.
-Suggestion: give each skill only **one** tag, either an element or a weapon. Two element skills make an element combo, two weapon skills make a weapon combo, and mixed kinds don't combo.
-Affects: [combos](gameplay/combos.md#what-decides-the-combo)
+**W16. Is it OK if self-hosted worlds still connect through our servers?**
+With three languages, a player can't easily run the whole system. So they'd run only the Rust world server, and visitors would reach it through our gateway. The downside is that buyers need to be online for verified play.
+Suggestion: yes, and allow fully offline play in modded mode.
+Affects: [architecture](architecture.md#self-hosting-proposed)
 Answer:
 
-**E1. What is the core loop?**
-This means the things a player repeats, and why they keep going. Suggestion:
-- **Every few minutes:** explore, fight a group, collect loot.
-- **Every session (about an hour):** finish a quest, beat a lieutenant, upgrade gear or recruit someone.
-- **Every world (about 10 hours):** beat the generals and the overlord, then unlock a harder world.
-
-Does that match what you want?
-Affects: [gameplay README](gameplay/README.md#still-to-write)
-Answer:
-
-**W14. Who runs an abandoned world, and can someone claim it?**
-Any hero can enter one, but it has no owner. So nobody is hosting it, and nobody owns its quests.
-Suggestion: the first hero to enter claims it as a challenge world, hosts it, and can invite others.
+**W17. What can heroes do in an abandoned world?**
+Nobody owns it, so nobody owns its quests or story.
+Suggestion: monsters and bosses only, no quests. When a hero beats the final boss, the world counts as conquered, and is reset and reused like any other.
 Affects: [multiplayer](gameplay/multiplayer.md#abandoned-worlds)
 Answer:
 
-**M3. Are we comfortable selling power?**
-Bought gold can pay for prayers, so players can effectively buy unlimited lives. With trading, it can also buy gear. That's common in free games, but some players will call it pay-to-win. There's no PvP, which helps.
-Suggestion: keep it, but limit prayers to a few per world so deaths still matter.
-Affects: [paid features](gameplay/paid-features.md#sold-separately)
-Answer:
+**A1. Which art set do we build on?**
+Free packs come in different sizes and don't mix well.
+- **Ninja Adventure:** 16×16, everything matches, free of conditions. Small characters with less detail.
+- **LPC:** larger characters with layered hair, armor and weapons. Needs credits, and we must skip about 16% of the files, including every spear.
 
-**M1. What are the prices?**
-Suggestion: decide after we know hosting costs. My starting guess is $15 to $20 for the game and $4 to $5 a month. Also, what happens when a subscription ends? I'd let the player keep their world but host it themselves.
-Affects: [paid features](gameplay/paid-features.md#ways-to-pay)
+Suggestion: use Ninja Adventure for the prototypes, then choose once you've seen a battle running.
+Affects: [assets](assets.md#which-set-to-build-on-proposed)
 Answer:
 
 ## Did I Read These Right?
 
-I wrote these into the docs, but your answers could be read more than one way. "ok" is enough.
+"ok" is enough.
 
-**S2. The world is abandoned on the 3rd death (5th if paid), not the one after.**
+**M3. There's no limit on prayers.** I suggested a few per world. You said you're comfortable selling power but didn't mention the limit.
 Answer:
 
-**S3. When a visitor's team falls, nobody loses a death.** The visitor is only ejected.
+**K9. Every skill has both a weapon and an element.** The weapon sets the animation and the element sets the effect. Skills without an element use a plain effect.
 Answer:
 
-**W13. Visitors can start boss battles if the world's owner has paid.** The other reading is that the visitor has to have paid.
-Answer:
-
-**C6. After the limiter is removed, only class and gear bonuses can pass 99.** How far past isn't set.
-Answer:
-
-**S14. The final boss absorbs a portion of the hero's levels, but the hero keeps them all.** How big a portion? I suggest 10%.
-Answer:
-
-**I7. A few legendary items can drop, but most are craft-only.** You said "only crafted" in one answer and "most" in another.
-Answer:
-
-**E5. Factions are story only, with no player reputation.**
-Answer:
-
-**I1. I removed the old rarity scale.**
-An early draft of mine ranked everything from Common to Legendary and gave each rank points to spend. A "Rare" sword had 4 points, so strong bonuses had to be balanced by drawbacks, such as "+4 fire damage, but drains 1 HP per kill". Your four item tiers replace it, and drawbacks are gone.
+**K4. Players learn element mixes, not weapon mixes.** Once you know fire + water, it works with any weapons.
 Answer:
 
 ## Suggestions to Check
@@ -124,13 +75,13 @@ You asked me to come up with these. They're marked **(proposed)** in the docs, a
 |---|---|---|
 | C2 | [Gauge rules](gameplay/combat.md#gauge-rules-proposed) | 8 seconds to fill at the lowest speed, 3 at the highest |
 | C5 | [HP, MP and damage](gameplay/combat.md#hp-mp-and-damage-proposed) | HP goes from 69 at level 1 to about 9,960 at level 100 |
-| C7 | [Elements](gameplay/combat.md#elements-proposed) and [status effects](gameplay/combat.md#status-effects-proposed) | water beats fire, fire beats wind, wind beats earth, earth beats water. Light and dark oppose each other. Effects: poison, stun, slow, silence, regen, haste, shield, focus |
-| C10 | [Map advantage](gameplay/combat.md#map-advantage-proposed) | attack from behind to start with full gauges. If ambushed, yours start empty |
+| C7 | [Elements](gameplay/combat.md#elements-proposed) and [status effects](gameplay/combat.md#status-effects-proposed) | now two lists. Added Weaken (deals 25% less), Vulnerable (takes 25% more) and Empower (deals 25% more), which map advantage needed |
+| C10 | [Map advantage](gameplay/combat.md#map-advantage-proposed) | attack from behind for full gauges, plus Empower for you and Vulnerable for them for 10 seconds |
 | C14 | [Join range](gameplay/exploration.md#joining-a-battle) | your idea, plus a minimum of 5 tiles |
 | E2 | [Respawns](gameplay/exploration.md#respawn) | regular 5 minutes, elite 30 minutes, bosses never |
+| E7 | [Testable parts](gameplay/prototypes.md) | 8 prototypes, starting with battle and combos |
 | S8 | [Boss ranks](procedural/bosses.md#ranks) | lieutenant, general, overlord |
 | S11 | [10 themes](procedural/themes.md) | murim, superheroes, celestial court and 7 more |
-| W2 | [Player limit](gameplay/multiplayer.md#world-model) | 2 for free worlds is reasonable: enough to try co-op. "Unlimited" for paid worlds still needs a technical limit |
 | W4 | [Cheating and mods](gameplay/multiplayer.md#cheating-and-mods) | modded characters can never return to verified play |
 
 ## Later
@@ -138,7 +89,7 @@ You asked me to come up with these. They're marked **(proposed)** in the docs, a
 | ID | What |
 |---|---|
 | P2 | The class list. Weapon × element makes 36 classes. I suggest launching with 12 |
-| K1 | The full combo list. All pairs and threes make 154, or 54 with only matching ultimates ([the math](gameplay/combos.md#how-many-there-are)) |
+| K1 | The full combo list. 77 element effects, played with 24 reusable animation pieces ([the math](gameplay/combos.md#animations)). I suggest launching with 27 |
 | S10 | The world-shattering bosses, based on popular myths |
 | S13 | The main backstory |
 | E4 | How the NPC feelings system works. The *Shadow of Mordor* nemesis system is patented in the US, so ours must be its own design |
@@ -189,7 +140,7 @@ All of these are now in the docs.
 | C12 | Difficulty scales down if needed when someone leaves | [combat](gameplay/combat.md#multiplayer-battles) |
 | C13 | A team wipe counts as a death, unless a paid item keeps you in | [combat](gameplay/combat.md#losing-your-whole-team) |
 | C14 | Full battles lock others out | [exploration](gameplay/exploration.md#joining-a-battle) |
-| K1 | Combos are decided by skill tags | [combos](gameplay/combos.md#what-decides-the-combo) |
+| K1 | Combos are decided by the skills' weapons and elements | [combos](gameplay/combos.md#what-decides-the-combo) |
 | K2, K3 | Full gauges for everyone involved, plus each skill's MP | [combos](gameplay/combos.md#rules) |
 | K4 | Learn by being in the battle, with the right class | [combos](gameplay/combos.md#learning-combos) |
 | K5, K7 | Cross combos need at least one of your characters. It no longer has to be the main character | [combos](gameplay/combos.md#types) |
@@ -200,3 +151,19 @@ All of these are now in the docs.
 | I5 | Permanent items have a cooldown | [items](procedural/items.md#other-items) |
 | E3 | Fast travel, a world mount and a celestial mount | [exploration](gameplay/exploration.md#travel) |
 | M2 | Paid benefits now have their own doc | [paid features](gameplay/paid-features.md) |
+| W3 | Rust for worlds and generation, Go for web services, Elixir for connections, with one address for the app | [architecture](architecture.md) |
+| W6 | Pixel art from above, with modern lighting | [genre](gameplay/genre.md#look) |
+| W14 | Nobody runs an abandoned world, and it can't be claimed | [multiplayer](gameplay/multiplayer.md#abandoned-worlds) |
+| M1 | Starting guess: $15 to $20 to buy, $4 to $5 a month | [paid features](gameplay/paid-features.md#ways-to-pay) |
+| M3 | Selling power is fine. Gold and paid currency are separate | [economy](gameplay/economy.md) |
+| M4 | Free players only play online, on our servers | [paid features](gameplay/paid-features.md#ways-to-pay) |
+| K9 | Weapons decide the animation, elements decide the effect | [combos](gameplay/combos.md#what-decides-the-combo) |
+| E1 | The core loop, built around a basic story and scenarios | [core loop](gameplay/core-loop.md) |
+| E5 | Factions are story only | [lore](procedural/lore.md) |
+| S2 | Abandoned on the 3rd death, or the 5th if paid | [party members](gameplay/party-members.md#death) |
+| S3 | A visitor's defeat costs nobody a death | [multiplayer](gameplay/multiplayer.md#visitors) |
+| S14 | The final boss absorbs 10% of the hero's levels, and the hero keeps them | [multiplayer](gameplay/multiplayer.md#abandoned-worlds) |
+| W13 | Visitors can start boss battles if the owner has paid | [multiplayer](gameplay/multiplayer.md#visitors) |
+| C6 | Only class and gear bonuses can pass 99 | [combat](gameplay/combat.md#stats) |
+| I1 | Four item tiers, no drawbacks | [items](procedural/items.md#tiers) |
+| I7 | Two legendary tiers: droppable and craft-only. All can be crafted | [items](procedural/items.md#legendary-items) |

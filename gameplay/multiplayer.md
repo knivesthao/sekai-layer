@@ -10,12 +10,13 @@
 
 | | Who runs the world | When others can visit |
 |---|---|---|
+| Free | our server | while the owner is playing |
 | Bought the game | the owner's device | while the owner is playing |
 | Subscriber | our server | any time |
 
-See [paid-features.md](paid-features.md) for what each option includes.
+See [paid-features.md](paid-features.md) for what each option includes, and [architecture.md](../architecture.md) for how the servers fit together.
 
-**Player limit:** 2 players in a free player's world, counting the owner. Paid worlds have no design limit, but we'll need a technical one after load testing.
+**Player limit:** 2 players in a free player's world, counting the owner. 5 in a paid player's world **(proposed)**. Five teams is already 15 characters in one boss battle, which is about as much as a phone screen can show. The lounge isn't limited this way.
 
 ## World Tiers
 
@@ -42,8 +43,9 @@ Monsters stay within their world's level range. A player can only get a world up
 When the owner uses their last death, the world is abandoned, not deleted.
 
 - The hero moves to another world and **loses nothing**: levels, items and everything else carry over.
-- The abandoned world becomes a **free world** that any hero can enter.
-- Its final boss absorbs a portion of the hero's levels, and the world can rise in tier as a result.
+- **Nobody runs it.** The hero and the transmigrator were both defeated, so it has no owner and can't be claimed.
+- It becomes a **free world** that any hero can enter.
+- Its final boss absorbs **10% of the hero's levels**, and the world can rise in tier as a result.
 - S tier bosses can't pass level 100, so they gain HP instead:
 
 | Hero teams defeated | 1 | 2 | 3 | 4 | 5 (max) |
@@ -51,7 +53,7 @@ When the owner uses their last death, the world is abandoned, not deleted.
 | Boss HP | ×2 | ×2.5 | ×2.75 | ×3 | ×3.25 |
 
 - HP only increases after the battle ends.
-- Drop rates climb steeply with it. A fully maxed boss drops **everything** it can.
+- Drop rates climb steeply with it. A fully maxed boss drops **everything** it can, though never craft-only legendaries.
 
 ## Ability of the Heavens
 

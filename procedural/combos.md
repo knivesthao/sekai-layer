@@ -6,10 +6,12 @@ Combos are a **fixed set**, never generated. The rules are in [`../gameplay/comb
 
 ## Skill Tags
 
-| Kind | Tags |
-|---|---|
-| Element | fire, water, wind, earth, light, dark |
-| Weapon | blade, spear, staff, bow, hammer, fist |
+Every skill has one weapon tag, and usually one element tag.
+
+| Kind | Tags | Decides |
+|---|---|---|
+| Element | fire, water, wind, earth, light, dark | the effect |
+| Weapon | blade, spear, staff, bow, hammer, fist | the animation |
 
 ## Format
 
@@ -17,7 +19,8 @@ Combos are a **fixed set**, never generated. The rules are in [`../gameplay/comb
 skill:
   name: "Ember Slash"
   class: TBD
-  tag: fire
+  weapon: blade
+  element: fire
   mp: 4
   windup: 0.8
   power: 1.4
@@ -25,12 +28,13 @@ skill:
 combo:
   name: "Steam Burst"
   type: combo             # combo | ultimate
-  tags: [fire, water]     # order doesn't matter
+  elements: [fire, water] # order doesn't matter
   effect: "Hits all enemies, applies Slow"
 ```
 
 ## Checks
 
-- Every pair of tags has exactly one combo.
+- Every pair of elements has exactly one combo.
+- Every weapon has a combo motion and an ultimate motion.
 - Every tag belongs to at least one class.
 - Every combo can be learned from an item.

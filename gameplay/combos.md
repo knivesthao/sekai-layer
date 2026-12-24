@@ -29,31 +29,36 @@ A combo is two or more characters using skills together. **Keep it simple.**
 
 ## What Decides the Combo
 
-Combos are a **fixed set**, the same in every world. They're chosen by the tags on the skills used:
+Every skill has a **weapon** and an **element**. Both count, so they never compete:
 
-- **Element combos**, such as fire + water
-- **Weapon combos**, such as blade + bow
+- **Weapons decide the animation.** A blade user slashes, a bow user shoots.
+- **Elements decide the effect**, both how it looks and what it does.
 
-Order doesn't matter. The same tag can be used twice.
+For example, a fire blade skill plus a water bow skill is a slash and a shot that burst into steam. The steam is what slows the enemies.
 
-### How Many There Are
+- Order doesn't matter, and the same weapon or element can be used twice.
+- Skills with no element use the weapon animation with a plain effect **(proposed)**.
+- The set is fixed, the same in every world.
 
-With 6 elements (fire, water, wind, earth, light, dark) and 6 weapons (blade, spear, staff, bow, hammer, fist):
+### Animations
 
-| | Combos (pairs) | Ultimates (threes) | Total |
-|---|---|---|---|
-| Elements | 21 | 56 | 77 |
-| Weapons | 21 | 56 | 77 |
-| **Total** | **42** | **112** | **154** |
+With 6 weapons (blade, spear, staff, bow, hammer, fist) and 6 elements (fire, water, wind, earth, light, dark):
 
-154 unique animations is a lot. Two ways to cut the work:
+| Make | Amount |
+|---|---|
+| Weapon motions, one for combos and one for ultimates | 12 |
+| Element visuals, one small and one large | 12 |
+| **Total pieces** | **24** |
 
-1. **Build from parts.** Make 6 weapon motions and 6 element effects, then layer them. Most combos then need only a name and an effect.
-2. **Fewer ultimates.** Launch with only the matching ones (fire × 3, blade × 3): 12 instead of 112. That makes 54 in total.
+Each character plays their own weapon's motion, and the element visuals are layered on top. Those 24 pieces cover 666 different combos and 8,436 ultimates.
 
-I recommend both.
+### Effects
+
+What a combo does depends only on its elements: 21 pairs and 56 threes, so **77 effects** to design. We can launch with the 21 pairs and the 6 matching ultimates (fire × 3 and so on), and add the rest later.
 
 ## Learning Combos
+
+Players learn the element mix, such as fire + water, and can then use it with any weapon **(proposed)**. They learn it:
 
 - **From items**, or
 - **By seeing one used.** You must be in the battle when another player uses it, and have the right class.

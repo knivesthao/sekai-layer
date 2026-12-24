@@ -34,7 +34,7 @@ The first world should take about **10 hours** to finish.
 ## Joining a Battle
 
 - **Range:** as far from the center of the battle as the farthest character in the team that started it, with a minimum of 5 tiles **(proposed)**.
-- **Limits:** 3 players for regular monsters, 5 for elites, no limit for bosses. When a battle is full, others are locked out.
+- **Limits:** 3 players for regular monsters, 5 for elites, and everyone in the world for bosses. When a battle is full, others are locked out.
 
 ## Respawn
 

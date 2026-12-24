@@ -22,6 +22,8 @@ A multiplayer RPG about a hero who travels between worlds to save them. It combi
 |---|---|
 | [gameplay/](gameplay/README.md) | how the game plays, including [paid features](gameplay/paid-features.md) |
 | [procedural/](procedural/README.md) | how worlds are built, including the [10 themes](procedural/themes.md) |
+| [assets.md](assets.md) | free art and sound, and which licenses are safe |
+| [architecture.md](architecture.md) | servers, languages and who runs each world |
 | [open-questions.md](open-questions.md) | what's undecided |
 | `archive/` | older versions of these docs |
 

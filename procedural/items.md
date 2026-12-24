@@ -9,7 +9,7 @@ A loot system similar to *Diablo*: monsters drop gear in four tiers with random 
 | Normal | none | no | drops, shops |
 | Magic | 1 to 2 | no | drops, shops |
 | Rare | 3 to 4 | yes | drops |
-| Legendary | fixed power, plus 3 to 4 | yes, if dropped | mostly crafted |
+| Legendary | fixed power, plus 3 to 4 | yes, if dropped | crafted, and some also drop |
 
 The number of bonuses is **(proposed)**.
 
@@ -47,7 +47,14 @@ Rare and legendary stats **aren't decided until the item is identified**. Player
 ## Legendary Items
 
 - Each has a **fixed power**, with numbers rolled inside a set range, as in *Diablo 3* and *4*.
-- Most can only be **crafted** from materials that monsters and bosses drop. The strongest ones are unique to each class.
+- There are two tiers:
+
+| Legendary tier | Can be crafted | Can drop |
+|---|---|---|
+| Droppable | yes | yes |
+| Craft-only | yes | never |
+
+- Crafting uses materials that monsters and bosses drop. The strongest legendaries are unique to each class.
 - They're a fixed set, not generated.
 - Crafted legendaries roll their numbers when crafted **(proposed)**.
 
@@ -56,6 +63,7 @@ legendary:
   name: "Oath of the River King"
   class: TBD
   slot: weapon
+  source: craft_only                    # craft_only | droppable
   power: "Combos restore {5-10}% MP"    # fixed effect, rolled number
   materials: [river_king_scale, oathstone x3]
 ```

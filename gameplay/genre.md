@@ -12,4 +12,6 @@ A **multiplayer JRPG** with the active-time battles of *Chrono Trigger*, the cla
 
 ## Look
 
-Light 2D graphics, in the spirit of the *Final Fantasy VI* Pixel Remaster and newer 2D games. The exact style is still open (W6 in [open-questions.md](../open-questions.md#needs-your-decision)).
+**Pixel art seen from above, with modern lighting**, in the spirit of the *Final Fantasy VI* Pixel Remaster and *Sea of Stars*. It's light enough for phones. Paid players can get extra lighting and effects.
+
+See [assets.md](../assets.md) for where the art comes from.
