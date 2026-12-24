@@ -37,4 +37,4 @@ combo:
 - Every pair of elements has exactly one combo.
 - Every weapon has a combo motion and an ultimate motion.
 - Every tag belongs to at least one class.
-- Every combo can be learned from an item.
+- Every skill can be learned by at least one class.

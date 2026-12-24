@@ -33,12 +33,12 @@ Checked 2026-12-24.
 | [Kenney](https://kenney.nl/assets) | tiles, interface, icons, sounds in many styles | CC0 |
 | [OpenGameArt](https://opengameart.org) | the largest mix, uneven quality | set per item, so filter by license |
 
-## Which Set to Build On (proposed)
+## Which Set to Build On
 
 Mixing packs looks messy, because each has its own size and palette. Ninja Adventure uses 16×16 tiles, while LPC uses 32×32 tiles with 64×64 characters.
 
 - **Prototypes: Ninja Adventure.** One download covers characters, monsters, maps, sound and music in a matching style, and its East Asian look suits Murim.
-- **Final game: decide after the battle prototype** (A1 in [open questions](open-questions.md#needs-your-decision)). LPC is the strongest free candidate, since layered gear suits a game with many classes and equipment. **Its gap is spears:** none of the spear files have a safe license, so we'd draw our own. Blades, staffs and maces are well covered, and bows partly.
+- **Final game: decide after the battle prototype** (A1 in [open questions](open-questions.md#later)). LPC is the strongest free candidate, since layered gear suits a game with many classes and equipment. **Its gap is spears:** none of the spear files have a safe license, so we'd draw our own. Blades, staffs and maces are well covered, and bows partly.
 
 ## What Free Art Won't Cover
 
@@ -47,6 +47,6 @@ Mixing packs looks messy, because each has its own size and palette. Ninja Adven
 | Story bosses and world-shatterers | custom |
 | Party members, such as the Heavenly Demon | custom, or LPC layers with custom parts |
 | Combo and ultimate motions, 12 in total | custom, see [combos](gameplay/combos.md#animations) |
-| Element effects, 6 in two sizes | start free, polish later |
+| Element effects, 2 background animations recolored for 6 elements | start free, polish later |
 | Less common themes, such as Neon Sprawl | search again when we reach that theme |
 | Logo, store images, main music | custom |

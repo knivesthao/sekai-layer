@@ -7,19 +7,23 @@ Every paid benefit in one place. How money works is in [economy.md](economy.md).
 | | Free | Buy the game | Subscribe monthly |
 |---|---|---|---|
 | Price (starting guess, until we know hosting costs) | $0 | $15 to $20 | $4 to $5 a month |
-| How you play | online only | download, and host your own world | online |
-| Who runs your world | our server | your PC or phone | our server |
+| How you play | in the browser | in the browser | in the browser |
+| Who runs your world | our server | our server | our server |
 | World stays open while you're away | no | no | **yes, and you keep collecting EXP** |
 | Paid benefits below | no | yes | yes |
 
-When a subscription ends, the player keeps their world but hosts it themselves.
+**When a subscription ends**, the player keeps their world, characters and items, but loses the paid benefits and the always-open world. If they also bought the game, they keep the paid benefits, since those came with the purchase.
+
+**Later, anyone can download the game**, including free players. The download adds offline play, mods and hosting your own world. It doesn't include the paid benefits ([architecture](../architecture.md#later-self-hosting)).
 
 ## Benefits
 
 | Benefit | Free | Paid | Details |
 |---|---|---|---|
-| Players in your world | 2 | 5 **(proposed)** | [multiplayer](multiplayer.md#world-model) |
+| Players in your world | 2 | 5 | [multiplayer](multiplayer.md#world-model) |
 | Deaths per world | 3 | 5 | [party members](party-members.md#death) |
+| Drop rates | normal | 25 points higher, so 1% becomes 26% | [items](../procedural/items.md#drops) |
+| Highest drop chance | 50% rare, 25% legendary | no limit | [items](../procedural/items.md#highest-drop-chance) |
 | Cross combos and cross ultimates | no | yes | [combos](combos.md#rules) |
 | Switch party members | taverns and special places | anywhere outside battle | [party members](party-members.md#core-rules) |
 | Generate a chosen world | no | yes, using items | [multiplayer](multiplayer.md#getting-a-world) |

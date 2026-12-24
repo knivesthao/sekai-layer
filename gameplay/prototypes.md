@@ -13,8 +13,8 @@ The game broken into parts we can build and test on their own **(proposed)**. Ea
 | 7 | **Multiplayer** | a second player joins a world and a battle, then cross combos | it stays smooth on a normal phone connection |
 | 8 | **Online and paid** | accounts, hosting, abandoned worlds, shop | cost per free player is known |
 
-- **1 and 2 come first.** They're the heart of the game and settle the engine (W5) and art (A1).
+- **1 and 2 come first.** They're the heart of the game, prove that Phaser is fast enough on phones, and help settle the art (A1).
 - 4, 5 and 6 can be built in any order. 7 needs 1 and 3. 8 needs 7.
-- Parts 1 to 6 work offline, but battle rules should live in the world server from the start, apart from the visuals. That lets us test them automatically and makes part 7 much easier.
+- Parts 1 to 6 need only the browser game and the Rust world server, both on your own computer. The server decides everything from the start, which lets us test the rules automatically and makes part 7 much easier ([build order](../architecture.md#build-order-proposed)).
 
 After part 6, joining the pieces gives a one-hour playable slice of a Murim world.

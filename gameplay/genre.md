@@ -10,6 +10,10 @@ A **multiplayer JRPG** with the active-time battles of *Chrono Trigger*, the cla
 - **Worlds with one theme each**, from murim to superheroes ([themes.md](../procedural/themes.md)).
 - **No PvP** for now.
 
+## Where It Runs
+
+In the browser, on desktop and mobile. Phone apps come later.
+
 ## Look
 
 **Pixel art seen from above, with modern lighting**, in the spirit of the *Final Fantasy VI* Pixel Remaster and *Sea of Stars*. It's light enough for phones. Paid players can get extra lighting and effects.

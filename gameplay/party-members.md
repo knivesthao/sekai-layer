@@ -57,4 +57,4 @@ Classes don't level separately. Each has its own stat boosts, and the strongest 
 - A character knocked out in battle is revived afterward.
 - If the whole team falls, the player wakes at the nearest inn with full HP and loses one death.
 - Free players get **3 deaths per world**, paid players get **5**. On the last one, the world is abandoned ([multiplayer.md](multiplayer.md#abandoned-worlds)).
-- **Prayer:** players can pay the goddess in-game gold to restore deaths. Gold can also be bought with real money ([economy](economy.md)).
+- **Prayer:** players can pay the goddess in-game gold to restore deaths, with no limit. Gold can also be bought with real money ([economy](economy.md)).

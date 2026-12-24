@@ -11,12 +11,12 @@
 | | Who runs the world | When others can visit |
 |---|---|---|
 | Free | our server | while the owner is playing |
-| Bought the game | the owner's device | while the owner is playing |
+| Bought the game | our server | while the owner is playing |
 | Subscriber | our server | any time |
 
 See [paid-features.md](paid-features.md) for what each option includes, and [architecture.md](../architecture.md) for how the servers fit together.
 
-**Player limit:** 2 players in a free player's world, counting the owner. 5 in a paid player's world **(proposed)**. Five teams is already 15 characters in one boss battle, which is about as much as a phone screen can show. The lounge isn't limited this way.
+**Player limit:** 2 players in a free player's world, counting the owner. 5 in a paid player's world, also counting the owner. Five teams is already 15 characters in one boss battle, which is about as much as a phone screen can show. Larger battles are saved for lounge events.
 
 ## World Tiers
 
@@ -45,6 +45,9 @@ When the owner uses their last death, the world is abandoned, not deleted.
 - The hero moves to another world and **loses nothing**: levels, items and everything else carry over.
 - **Nobody runs it.** The hero and the transmigrator were both defeated, so it has no owner and can't be claimed.
 - It becomes a **free world** that any hero can enter.
+- **All its bosses are revealed and pinned on the map**, so visitors can run straight through it.
+- It has monsters and bosses, but no quests.
+- When a hero beats the final boss, the world counts as **conquered**, and is reset and reused like any other.
 - Its final boss absorbs **10% of the hero's levels**, and the world can rise in tier as a result.
 - S tier bosses can't pass level 100, so they gain HP instead:
 
@@ -53,7 +56,7 @@ When the owner uses their last death, the world is abandoned, not deleted.
 | Boss HP | ×2 | ×2.5 | ×2.75 | ×3 | ×3.25 |
 
 - HP only increases after the battle ends.
-- Drop rates climb steeply with it. A fully maxed boss drops **everything** it can, though never craft-only legendaries.
+- Drop rates climb steeply with it. A fully maxed boss drops **everything** it can for paid players, though never craft-only legendaries. Free players still have their [drop limits](../procedural/items.md#highest-drop-chance).
 
 ## Ability of the Heavens
 
@@ -74,20 +77,23 @@ Players without it can't visit, but they can still be visited.
 
 ## Cheating and Mods
 
-Self-hosted worlds run on the player's own device, so we need tamper checks. Players choose a mode:
+**Later**, with the desktop download. While every world runs on our servers, the server decides everything and there are no mods.
+
+Self-hosted worlds will run on the player's own device, so we'll need tamper checks. Players choose a mode:
 
 | | Verified | Modded |
 |---|---|---|
 | Monitoring | always on | off |
 | Mods and cheats | no | yes |
 | Can play with | verified players | modded players |
+| Offline play | no | yes |
 
-- A character that has been modded can't return to verified play **(proposed)**. Otherwise cheated items would leak in.
+- A character that has been modded can **never** return to verified play. Otherwise cheated items would leak in.
 - Monitoring alone can be bypassed. For verified characters, our server should store the character and roll all valuable items **(proposed)**.
 
 ## Battles
 
-- Our server or the host's device runs each battle. Players send actions and see the results.
+- Our server runs each battle. Players send actions and see the results.
 - Combos across teams need no permission ([combos.md](combos.md)).
 - An idle player never holds up anyone else.
 

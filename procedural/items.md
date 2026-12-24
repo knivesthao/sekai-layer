@@ -83,3 +83,24 @@ Higher tier worlds roll higher numbers.
 - Chance depends on the **monster** and the **highest luck in the player's own team of 3**.
 - Battles with more than one player have better drop rates.
 - Bosses in abandoned worlds have much better drops ([multiplayer](../gameplay/multiplayer.md#abandoned-worlds)).
+
+### Highest Drop Chance
+
+1. Start with the monster's chance to drop the item, then apply luck and other bonuses.
+2. **Free players:** the result can't go above the limit below.
+3. **Paid players:** add **25 points**, with no limit.
+
+| Tier | Free players' limit | Paid players' limit |
+|---|---|---|
+| Rare | 50% | none, up to 100% |
+| Legendary (droppable) | 25% | none, up to 100% |
+
+| Example, after luck and bonuses | Free | Paid |
+|---|---|---|
+| Legendary at 1% | 1% | 26% |
+| Legendary at 40% | 25% | 65% |
+| Rare at 80% | 50% | 100% |
+
+- This always depends on the player, not the place. The limits apply everywhere, including [abandoned worlds](../gameplay/multiplayer.md#abandoned-worlds).
+- The 25 points only apply to items that monster can already drop. Craft-only legendaries still never drop.
+- **Only elites and bosses can drop legendaries (proposed).** Paid players get at least a 25% chance at each one, so regular monsters would hand them out constantly.

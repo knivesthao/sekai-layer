@@ -37,7 +37,7 @@ Every skill has a **weapon** and an **element**. Both count, so they never compe
 For example, a fire blade skill plus a water bow skill is a slash and a shot that burst into steam. The steam is what slows the enemies.
 
 - Order doesn't matter, and the same weapon or element can be used twice.
-- Skills with no element use the weapon animation with a plain effect **(proposed)**.
+- Skills with no element use the weapon animation with a plain effect.
 - The set is fixed, the same in every world.
 
 ### Animations
@@ -47,20 +47,19 @@ With 6 weapons (blade, spear, staff, bow, hammer, fist) and 6 elements (fire, wa
 | Make | Amount |
 |---|---|
 | Weapon motions, one for combos and one for ultimates | 12 |
-| Element visuals, one small and one large | 12 |
-| **Total pieces** | **24** |
+| Element visuals, one small and one large, recolored for each element | 2 |
+| **Total pieces** | **14** |
 
-Each character plays their own weapon's motion, and the element visuals are layered on top. Those 24 pieces cover 666 different combos and 8,436 ultimates.
+Each character plays their own weapon's motion. The element visuals are background animations, and only their color changes. Those 14 pieces cover 666 different combos and 8,436 ultimates.
 
 ### Effects
 
 What a combo does depends only on its elements: 21 pairs and 56 threes, so **77 effects** to design. We can launch with the 21 pairs and the 6 matching ultimates (fire × 3 and so on), and add the rest later.
 
-## Learning Combos
+## Learning Skills
 
-Players learn the element mix, such as fire + water, and can then use it with any weapon **(proposed)**. They learn it:
+Players learn **skills**, not combos: Firesword, Firesword Strike, Fireball and so on. Any skills they know can be combined into a combo or an ultimate, with nothing extra to learn.
 
-- **From items**, or
-- **By seeing one used.** You must be in the battle when another player uses it, and have the right class.
+How players get new skills is undecided, see K10 in [open questions](../open-questions.md#later).
 
-The full list will live in [`../procedural/combos.md`](../procedural/combos.md).
+The full list of combo effects will live in [`../procedural/combos.md`](../procedural/combos.md).
