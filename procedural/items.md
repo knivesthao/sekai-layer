@@ -1,0 +1,77 @@
+# Items
+
+A loot system similar to *Diablo*: monsters drop gear in four tiers with random bonuses.
+
+## Tiers
+
+| Tier | Bonuses | Needs identifying | Source |
+|---|---|---|---|
+| Normal | none | no | drops, shops |
+| Magic | 1 to 2 | no | drops, shops |
+| Rare | 3 to 4 | yes | drops |
+| Legendary | fixed power, plus 3 to 4 | yes, if dropped | mostly crafted |
+
+The number of bonuses is **(proposed)**.
+
+## Gear Slots
+
+| Slot | Types |
+|---|---|
+| Weapon | blade, spear, staff, bow, hammer, fist |
+| Armor | light, heavy |
+| Helmet | light, heavy |
+| Gloves | |
+| Shoulders | |
+| Right ring, left ring | |
+| Amulet | |
+| Shoes | |
+
+No dual wielding and no shields. Gear stays with the party slot ([party members](../gameplay/party-members.md#gear)).
+
+## Other Items
+
+| Type | Rule |
+|---|---|
+| Consumable | used up, in or out of battle |
+| Permanent | used like a consumable but never runs out. Has a cooldown |
+| Material | dropped by monsters, used for crafting |
+| Key item | needed for quests |
+
+## Identifying Items
+
+Rare and legendary stats **aren't decided until the item is identified**. Players can use:
+
+- an NPC, or
+- the **Heaven's Looking Glass**, an item for paid players that works anywhere
+
+## Legendary Items
+
+- Each has a **fixed power**, with numbers rolled inside a set range, as in *Diablo 3* and *4*.
+- Most can only be **crafted** from materials that monsters and bosses drop. The strongest ones are unique to each class.
+- They're a fixed set, not generated.
+- Crafted legendaries roll their numbers when crafted **(proposed)**.
+
+```yaml
+legendary:
+  name: "Oath of the River King"
+  class: TBD
+  slot: weapon
+  power: "Combos restore {5-10}% MP"    # fixed effect, rolled number
+  materials: [river_king_scale, oathstone x3]
+```
+
+## Bonuses
+
+Bonuses come from a fixed list and are named by prefix and suffix:
+
+- **Prefix:** Searing (fire damage), Frostbitten (water damage), Keen (critical hits), Warding (defense)
+- **Suffix:** of the Fox (speed), of Embers (fire resistance), of Fortune (luck)
+
+Higher tier worlds roll higher numbers.
+
+## Drops
+
+- Every player gets their own drops. Nothing is shared, and there's no minimum contribution.
+- Chance depends on the **monster** and the **highest luck in the player's own team of 3**.
+- Battles with more than one player have better drop rates.
+- Bosses in abandoned worlds have much better drops ([multiplayer](../gameplay/multiplayer.md#abandoned-worlds)).
